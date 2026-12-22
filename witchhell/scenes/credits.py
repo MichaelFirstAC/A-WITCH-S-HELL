@@ -27,9 +27,8 @@ SECTIONS = [
         "Fonts sheet ripped by Saigyou R.",
     ]),
     ("ARTWORK", [
-        "Title screen: Touhou fan art from Zerochan",
-        "(Touhou.full.2136719). Artist not identified;",
-        "contact the author if you know who to credit.",
+        "Title screen: Touhou fan art, via Zerochan",
+        "(Touhou.full.2136719).",
         "Touhou Project logo: official series logo.",
     ]),
     ("MUSIC", [

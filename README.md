@@ -90,7 +90,7 @@ tests/wave_check.py     a bot plays the fairy waves and reports enemy / bullet c
 Adding a boss = a `BossSpec` in `bosses.py`: pick patterns, set HP and time.
 
 # Credits
-The in-game **Credits** page (main menu) lists every source. In short: all characters, music themes and art belong to ZUN / Team Shanghai Alice; sprites are from The Spriters Resource (Touhou 10 ~ Mountain of Faith); the title artwork is fan art whose artist is not identified.
+The in-game **Credits** page (main menu) lists every source. In short: all characters, music themes and art belong to ZUN / Team Shanghai Alice; sprites are from The Spriters Resource (Touhou 10 ~ Mountain of Faith); the title artwork is Touhou fan art via Zerochan.
 
 # Controls
 - **F11**: Toggle fullscreen (the window is also resizable; it scales without distorting the pixel art).
@@ -156,5 +156,5 @@ All images and sounds are credited to their respective creators.
 - Background: Project Touhou 
 - Enemies: fairies and sunflower fairy from Touhou 10 ~ Mountain of Faith, sprites ripped by Saigyou R. ([The Spriters Resource](https://www.spriters-resource.com/pc_computer/touhoufuujinrokumountainoffaith/asset/51906/)). All rights belong to ZUN / Team Shanghai Alice. Unofficial fan work.
 - Boss sprites (coming): Shizuha Aki, Hina Kagiyama, Nitori Kawashiro, Aya Shameimaru, Kanako Yasaka (Mountain of Faith)
-- Title screen artwork: Touhou fan art from Zerochan (Touhou.full.2136719), artist not identified. Menu font: Touhou 10 Fonts sheet (ripped by Saigyou R.). The in-game Credits page lists everything.
+- Title screen artwork: Touhou fan art via Zerochan (Touhou.full.2136719). Menu font: Touhou 10 Fonts sheet (ripped by Saigyou R.). The in-game Credits page lists everything.
 - Icons: Calamity Icon - Terraria / Calamity Mod / Project Touhou
