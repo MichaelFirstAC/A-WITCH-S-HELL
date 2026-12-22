@@ -332,6 +332,9 @@ def test_characters():
         assert play.hud.power == POWER_MAX, play.hud.power
         play.hud.lose_life()
         assert play.hud.power == POWER_MAX - 10
+        play.hud.power = 25
+        play.hud.lose_life()
+        assert play.hud.power == 25, "below full power a death costs nothing"
 
         # bombs only clear bullets: a boss under a bomb loses no HP
         play.director.summon()
@@ -374,6 +377,7 @@ def test_dialogue_and_unlock():
     game.push(play)
     play.director.summon()
     assert isinstance(game.scene, DialogueScene), game.scene
+    assert play.player.invincible >= 90, "grace period after dialogue"
     n = len(game.scene.script)
     for _ in range(n):
         game.scene.draw(game.screen)

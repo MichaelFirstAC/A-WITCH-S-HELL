@@ -6,7 +6,7 @@ from .. import assets
 from ..debug import DebugTools
 from ..director import BossDirector
 from ..characters import REIMU
-from ..settings import (BOMB_BOSS_DAMAGE, BOMB_ENEMY_DAMAGE, DIFFICULTY_TIERS, GRAZE_SHRINK, PLAYER_START_BOMBS,
+from ..settings import (FPS, BOMB_BOSS_DAMAGE, BOMB_ENEMY_DAMAGE, DIFFICULTY_TIERS, GRAZE_SHRINK, PLAYER_START_BOMBS,
                         PLAYER_START_LIVES, SCORE_BOMB_AT_CAP, SCORE_ENEMY,
                         SCORE_GRAZE, SCORE_LIFE_AT_CAP, SCORE_PICKUP_BIG,
                         SCORE_PICKUP_SMALL)
@@ -165,6 +165,9 @@ class PlayScene(Scene):
                 self.tier = tier
 
     def start_dialogue(self, spec):
+        # The playfield is frozen while people talk, so this counts down only
+        # once the fight starts: 3 seconds of grace after the dialogue.
+        self.player.make_invincible(3 * FPS)
         if self.dialogue_enabled and script_for(spec):
             self.game.push(DialogueScene(self.game, spec, self.character.key,
                                          self.character.name))
