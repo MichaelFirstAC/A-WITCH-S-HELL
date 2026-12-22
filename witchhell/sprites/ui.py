@@ -296,6 +296,16 @@ class Banner:
         if subtitle:
             lines += [self._small.render(t, True, (255, 235, 150))
                       for t in wrap_text(self._small, subtitle, limit)]
+        # Never draw on top of an announcement that is still up: slide below it.
+        height = sum(line.get_height() + 2 for line in lines)
+        moved = True
+        while moved:
+            moved = False
+            for other_lines, _, _, other_y in self._items:
+                other_h = sum(line.get_height() + 2 for line in other_lines)
+                if y < other_y + other_h and other_y < y + height:
+                    y = other_y + other_h + 6
+                    moved = True
         self._items.append([lines, frames, frames, y])
 
     def update(self):
