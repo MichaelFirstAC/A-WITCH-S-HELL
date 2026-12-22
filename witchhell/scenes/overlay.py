@@ -46,7 +46,7 @@ class OverlayScene(Scene):
 
 
 class PauseScene(OverlayScene):
-    TITLE_IMAGE = "paused"
+    TITLE_IMAGE = "ui/paused"
 
     def options(self):
         return [("Resume", self.resume), ("Level Select", self.to_levels),
@@ -77,7 +77,7 @@ class PauseScene(OverlayScene):
 
 
 class GameOverScene(OverlayScene):
-    TITLE_IMAGE = "game_over"
+    TITLE_IMAGE = "ui/game_over"
 
     def options(self):
         return [("Restart?", self.restart), ("Level Select", self.to_levels),

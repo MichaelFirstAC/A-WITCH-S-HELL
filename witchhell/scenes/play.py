@@ -11,7 +11,7 @@ from ..settings import (FPS, DIFFICULTY_TIERS, GRAZE_SHRINK, PLAYER_START_BOMBS,
                         SCORE_GRAZE, SCORE_LIFE_AT_CAP, SCORE_PICKUP_BIG,
                         SCORE_PICKUP_SMALL)
 from ..spawner import Spawner
-from ..sprites import (ENHANCED_TYPES, SPELL_ART, Banner, Bomb, BossBar, Cloud, Explosion,
+from ..sprites import (ENHANCED_TYPES, SPELL_ART, Banner, Bomb, BossBar, Explosion,
                        Hitbox, Pickup, Player, ScoreTab, SpellBackdrop, StageBackground)
 from ..sprites.effects import BeamBomb
 from ..sprites.pickup import BOMB, LIFE, POINT_BIG, POWER_BIG, POWER_SMALL
@@ -46,7 +46,6 @@ class PlayScene(Scene):
 
         self.background = StageBackground(self.spec.key)
         self.spellbg = SpellBackdrop()
-        self.clouds = pygame.sprite.Group()     # drifting clouds were removed (distracting)
         self.player = Player(self.character)
         self.hitbox = Hitbox(self.player)
         self.hud = ScoreTab(self.game.scores.get(self.spec.key),
@@ -131,7 +130,7 @@ class PlayScene(Scene):
 
         self.background.update()
         self.spellbg.update(self._spell_art())
-        for group in (self.clouds, self.enemies, self.player_bullets,
+        for group in (self.enemies, self.player_bullets,
                       self.enemy_bullets, self.effects, self.pickups):
             group.update()
         self.player.update()
@@ -334,7 +333,6 @@ class PlayScene(Scene):
     def draw(self, surface):
         self.background.draw(surface)
         self.spellbg.draw(surface)
-        self.clouds.draw(surface)
         surface.blit(self.player.image, self.player.rect)
         if self.hitbox.visible:
             surface.blit(self.hitbox.image, self.hitbox.rect)

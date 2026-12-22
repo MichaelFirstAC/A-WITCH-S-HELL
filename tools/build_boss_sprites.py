@@ -19,6 +19,7 @@ import slice_sheet as ss
 ROOT = Path(__file__).resolve().parent.parent
 SHEET = ROOT / "assets" / "touhou_raw" / "51906.png"
 OUT = ROOT / "assets" / "images" / "bosses"
+FX = ROOT / "assets" / "images" / "bossfx"      # auras, pillars, seal, frog
 
 # boss -> (region on the sheet, which sprite rows of that region to keep)
 BOSSES = {
@@ -54,7 +55,8 @@ def cut_extra(sheet, name, region):
         out.blit(sub, (0, 0), pygame.Rect(2, 3, 2 * r, 2 * r))
         out.blit(circle, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
         img = out
-    pygame.image.save(img, str(OUT.parent / f"{name}.png"))
+    FX.mkdir(exist_ok=True)
+    pygame.image.save(img, str(FX / f"{name}.png"))
     print(f"{name}: {img.get_width()}x{img.get_height()}")
 
 
@@ -69,7 +71,8 @@ def cut_onbashira():
     out = pygame.Surface((2 * keep + overlap, sheet.get_height()), pygame.SRCALPHA)
     out.blit(half, (0, 0))
     out.blit(pygame.transform.flip(half, True, False), (keep + overlap, 0))
-    pygame.image.save(out, str(OUT.parent / "onbashira.png"))
+    FX.mkdir(exist_ok=True)
+    pygame.image.save(out, str(FX / "onbashira.png"))
     print(f"onbashira: {out.get_width()}x{out.get_height()}")
 
 

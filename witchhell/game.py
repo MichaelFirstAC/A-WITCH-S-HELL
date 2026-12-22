@@ -23,7 +23,7 @@ class Game:
         self.screen = self._open_window()
         pygame.display.set_caption(TITLE)
         pygame.display.set_icon(
-            pygame.transform.smoothscale(assets.image("icon"), (64, 64)))
+            pygame.transform.smoothscale(assets.image("ui/icon"), (64, 64)))
         self.clock = pygame.time.Clock()
         self.scores = HighScores()
         self.running = True

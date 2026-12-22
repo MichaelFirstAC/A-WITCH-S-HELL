@@ -13,7 +13,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
 
 ROOT = Path(__file__).resolve().parent.parent
-SHEET = ROOT / "assets/images/PC _ Computer - Touhou Fuujinroku (Mountain of Faith) - Miscellaneous - Fonts.png"
+SHEET = ROOT / "assets/touhou_raw/PC _ Computer - Touhou Fuujinroku (Mountain of Faith) - Miscellaneous - Fonts.png"
 OUT = ROOT / "assets/images/font"
 X0, Y0, CELL, COLS = 51, 13, 14, 18
 LAST = 126 - 32 + 1          # glyph count; the sheet's last cells are other symbols

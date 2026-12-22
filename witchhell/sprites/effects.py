@@ -12,8 +12,8 @@ from ..settings import (BOMB_GROWTH, BOMB_MAX_RADIUS, BOMB_START_RADIUS,
 class Explosion(pygame.sprite.Sprite):
     """One-shot animation. ``DEATH`` for kills, ``BURST`` for bullet impacts."""
 
-    DEATH = ("death", 4)
-    BURST = ("burst", 3)
+    DEATH = ("effects/death", 4)
+    BURST = ("effects/burst", 3)
 
     def __init__(self, center, kind=DEATH, scale=1):
         super().__init__()
@@ -104,45 +104,6 @@ class BeamBomb:
             surface.blit(beam, (x, y))
             y -= beam.get_height()
         surface.set_clip(clip)
-
-
-class Cloud(pygame.sprite.Sprite):
-    """Background decoration drifting down the screen."""
-
-    def __init__(self):
-        super().__init__()
-        self._randomise()
-        self.rect.center = (PLAY_W // 2, random.randrange(-200, -39, 2))
-
-    def _randomise(self):
-        self.image = assets.image(f"cloud{random.randrange(3)}")
-        self.rect = self.image.get_rect()
-        self._dx = random.choice((-1, 1))
-        self._dy = random.randrange(2, 5)
-
-    def update(self):
-        self.rect.move_ip(self._dx, self._dy)
-        if self.rect.top > PLAY_H:
-            self._randomise()
-            self.rect.center = (PLAY_W // 2, random.randrange(-200, -39, 2))
-
-
-class Background:
-    """Endlessly scrolling backdrop (the image tiles every 440px)."""
-
-    LOOP = 440
-
-    def __init__(self):
-        self._image = assets.opaque_image("background")
-        self._y = -self.LOOP
-
-    def update(self):
-        self._y += 1
-        if self._y >= 0:
-            self._y = -self.LOOP
-
-    def draw(self, surface):
-        surface.blit(self._image, (0, self._y))
 
 
 # stage key -> (base texture, scroll speed, overlay texture, overlay speed, overlay alpha)

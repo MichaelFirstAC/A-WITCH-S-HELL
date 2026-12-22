@@ -34,7 +34,7 @@ class BossSpec:
     home: tuple = (PLAY_W // 2, 105)
 
 
-# name -> (scale, alpha, spin degrees/frame, y offset). Images live in assets/images/.
+# name -> (scale, alpha, spin degrees/frame, y offset). Images live in assets/images/bossfx/.
 AURAS = {
     "kanako_aura": (0.62, 130, 1.5, 0),
     "seal": (1.9, 150, -2.0, 4),
@@ -184,7 +184,7 @@ class Boss(pygame.sprite.Sprite):
             angle = round((self.t * spin) / 4) * 4 % 360
             key = (name, angle)
             if key not in self._aura_cache:
-                img = pygame.transform.rotozoom(assets.image(name), angle, scale)
+                img = pygame.transform.rotozoom(assets.image(f"bossfx/{name}"), angle, scale)
                 img.set_alpha(alpha)
                 self._aura_cache[key] = img
             img = self._aura_cache[key]

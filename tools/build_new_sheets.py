@@ -1,4 +1,4 @@
-"""Cut the six extra Mountain of Faith sheets in assets/images/ into game assets.
+"""Cut the six extra Mountain of Faith sheets in assets/touhou_raw/ into game assets.
 
 Run from the project root:  python tools/build_new_sheets.py
 Credit: ripped by Saigyou R.; art by ZUN / Team Shanghai Alice.
@@ -21,6 +21,7 @@ import pygame
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "images"
+RAW = ROOT / "assets" / "touhou_raw"      # the original ripped sheets
 P = "PC _ Computer - Touhou Fuujinroku (Mountain of Faith) - "
 SHEETS = {
     "players": P + "Playable Characters - Playable Characters.png",
@@ -33,7 +34,7 @@ SHEETS = {
 
 
 def load(key):
-    return pygame.image.load(str(IMG / SHEETS[key])).convert_alpha()
+    return pygame.image.load(str(RAW / SHEETS[key])).convert_alpha()
 
 
 def save(img, folder, name):
@@ -76,10 +77,8 @@ def players(sheet):
         "reimu_card": (16, 162, 16, 12), "reimu_needle": (144, 161, 16, 6),
         "marisa_star": (280, 161, 31, 14), "marisa_bolt": (313, 160, 23, 16),
         "marisa_beam": (280, 192, 256, 16),
-        "rune_a": (18, 210, 61, 60), "rune_b": (83, 211, 60, 59),
-        "rune_c": (146, 210, 61, 60), "rune_d": (209, 209, 63, 61),
         "orb_blue": (81, 161, 15, 15), "orb_red": (97, 161, 15, 15),
-        "orb_purple": (113, 161, 15, 15), "marisa_circle": (281, 209, 62, 62),
+        "orb_purple": (113, 161, 15, 15),
     }
     for name, rect in pieces.items():
         save(crop(sheet, rect), "chars", name)
@@ -175,8 +174,6 @@ def objects(sheet):
     # blue, cyan, green, yellow), 32px apart.
     for name, col in {"grey": 0, "red": 1, "green": 5}.items():
         save(sheet.subsurface((8 + 32 * col, 276, 32, 29)).copy(), "hud", f"star_{name}")
-    for name, rect in {"seal_big": (398, 20, 130, 130)}.items():
-        save(tight(sheet, rect), "chars", name)
 
 
 def main():

@@ -16,7 +16,7 @@ def backdrop(gradient=False, dim=0):
     """The title artwork scaled to the window, framed to show most of the
     characters. ``gradient`` darkens the left for the title text; ``dim``
     (0-255) darkens everything, for screens with a lot of text on them."""
-    art = assets.opaque_image("title_art")
+    art = assets.opaque_image("ui/title_art")
     scale = SCREEN_H / art.get_height()
     art = pygame.transform.smoothscale(art, (round(art.get_width() * scale), SCREEN_H))
     out = art.subsurface((ART_OFFSET, 0, SCREEN_W, SCREEN_H)).copy()

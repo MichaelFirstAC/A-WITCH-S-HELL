@@ -92,11 +92,11 @@ LOGO_Y = 244                    # top of the logo area; the debug overlay starts
 
 @lru_cache(maxsize=None)
 def touhou_logo():
-    """The panel logo. Uses ``assets/images/touhou_logo.png`` when present
+    """The panel logo. Uses ``assets/images/ui/touhou_logo.png`` when present
     (drop the real logo there); otherwise draws a red/white yin-yang orb with
     the title underneath."""
     try:
-        img = assets.image("touhou_logo")
+        img = assets.image("ui/touhou_logo")
         scale = min(176 / img.get_width(), 240 / img.get_height())
         return pygame.transform.smoothscale(
             img, (round(img.get_width() * scale), round(img.get_height() * scale)))

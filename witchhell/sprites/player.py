@@ -125,7 +125,7 @@ class Hitbox(pygame.sprite.Sprite):
     def __init__(self, player):
         super().__init__()
         self.player = player
-        self.image = assets.scaled_image("hitbox", PLAYER_SCALE)
+        self.image = assets.scaled_image("chars/hitbox", PLAYER_SCALE)
         self.rect = self.image.get_rect(center=player.center)
 
     @property
