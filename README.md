@@ -1,36 +1,104 @@
 # A Witch’s Hell
 
-![Header Image](images/title.png)
+![Header Image](assets/images/title.png)
 
 ## Click [here](https://drive.google.com/file/d/1R480CEgUhq2UXVdb8umG6TU9YWjqFYaW/view?usp=sharing) (Gdrive) or [here](https://youtu.be/9jMt8xT-MtA) (Youtube) for Gameplay Demo
-A bullet-hell game developed in Python 2 (you can run it in Python 3 as well), and PyGame, created for an Algorithm and Programming assignment in BINUS University International Class.
+A bullet-hell game developed in Python 3 and pygame, created for an Algorithm and Programming assignment in BINUS University International Class.
 
 # Screenshots
 ## Home Screen
-![Image](images/screenshot4.png)
+![Image](assets/images/screenshot4.png)
 
 ## Game Screen
-![Image](images/screenshot3.png)
+![Image](assets/images/screenshot3.png)
 
 ## Pause Screen
-![Image](images/screenshot2.png)
+![Image](assets/images/screenshot2.png)
 
 ## Game Over Screen
-![Image](images/screenshot1.png)
+![Image](assets/images/screenshot1.png)
 
 # Dependencies
-- Python 2
-- PyGame
+- Python 3.9+
+- pygame-ce (or pygame)
 
 # Installation
-- Download this file as a Zip
-- Extract it to a desired location
-- Open the folder as a directory
-- Run 'main.py'
+```
+pip install -r requirements.txt
+python main.py
+```
+
+# Stages and bosses
+Pressing **Start** opens a stage select, then a character select. Six stages
+plus a locked Extra stage (opens once Stage 6 has been cleared), each with its own
+highscore and its own location. Some stages open with a midboss, then fairy waves, then the stage boss:
+
+| Stage | Fights | Notes |
+|---|---|---|
+| 1 Mountain Foot | Shizuha Aki > Minoriko Aki | midboss + boss, the gentle intro |
+| 2 Great Forest | Hina Kagiyama | curving curse bullets |
+| 3 Untrodden Valley | Nitori Kawashiro | rain, sprinklers, flowers; yin-yang orbs join the waves |
+| 4 Falling Waters | Momiji Inubashiri > Aya Shameimaru | accelerating gusts |
+| 5 Shrine Grounds | Sanae Kochiya | four phases, spinning seal circle |
+| 6 Lakeside | Kanako Yasaka | five phases, pillars and a flower-circle aura |
+| Extra Inner Sanctum | Kanako Yasaka > Suwako Moriya | the hard one: frog aura, five phases |
+
+A run is an endless loop: waves, (midboss, waves,) boss, a short breather, then
+the stage repeats with +20% boss HP (capped at 2x). It ends when you run out of
+lives. Every phase has a time limit, so a hard spell card can be survived
+instead of beaten. Beating a spell card without dying or bombing pays a bonus.
+All characters, enemies, bullets and effects are cut from the sprite sheet in
+`assets/touhou_raw/`; the attack patterns and spell card names are original.
+
+# Characters and power
+| | Reimu | Marisa |
+|---|---|---|
+| Speed | 5.0 (focus /1.35) | 6.4 (focus /1.5) |
+| Shot | homing amulets, wide spread; needles join at higher power | focused: narrow piercing bolts, high damage; unfocused: star spread |
+| Bomb | slow sealing ring with three orbs, long invincibility | wide beam that follows you for about two seconds |
+
+Bombs erase enemy bullets and scorch whatever they touch for a little damage (a nudge, not a nuke). Fairies and
+bosses drop **P** items. Power runs 0-40 (shown in the side panel), each 10
+points is a shot level; dying drops 10. Boss HP is sized for about level 2.
+
+Bosses talk before the fight (Z next, X skip; the lines are in
+`witchhell/scenes/dialogue.py` if you want to rewrite them). Stages have their own
+scrolling backgrounds and spell cards fade in a themed backdrop.
+
+# Debug mode
+```
+python main.py --debug
+```
+Press F1 in a run for the hotkey list: god mode, hitbox view, spawn any fairy
+(1-6), summon the boss (B), skip a boss phase (N), jump difficulty tier,
+freeze / frame-step and game speed. High scores are never saved in debug mode.
+
+# Project layout
+```
+main.py                 entry point (--debug for developer tools)
+witchhell/
+  game.py               Game: window, main loop, scene stack
+  settings.py           every constant / balance knob
+  bosses.py             the five boss fights, as data
+  patterns.py           reusable bullet patterns (Aimed, Ring, Flower, Rain, Burst)
+  director.py           fairy waves -> boss -> breather -> repeat
+  debug.py              developer tools
+  highscore.py          per-level high scores (data/highscores.json)
+  assets.py             cached image, font, sound loading
+  characters.py         Reimu / Marisa: speed, shots per power level, bomb type
+  scenes/               Menu, LevelSelect, CharacterSelect, Dialogue, Play, Pause, GameOver
+  sprites/              Player, Enemy (+5 subclasses), Boss, Bullet, Pickup, UI
+tools/                  slice the ripped sprite sheets into frames (build_*.py)
+tests/smoke_test.py     headless run through every scene, every boss and every stage
+tests/balance_check.py  a dodging bot fights every boss (python tests/balance_check.py 0.85 [names])
+```
+Adding a boss = a `BossSpec` in `bosses.py`: pick patterns, set HP and time.
 
 # Controls
+- **F11**: Toggle fullscreen (the window is also resizable; it scales without distorting the pixel art).
 - **Z**: Fire and select options.
-- **X**: Use a bomb, canceling nearby projectiles.
+- **Esc**: Pause (or go back in menus).
+- **X**: Use a bomb, canceling enemy projectiles (and doing minor damage).
 - **Left Shift**: Slow down movement for precision.
 
 # Tips and Tricks
@@ -88,5 +156,6 @@ All images and sounds are credited to their respective creators.
 - Bullets: Project Touhou
 - Player: Project Touhou / Marisa Kirisame
 - Background: Project Touhou 
-- Enemies: Project Touhou / Shizuha Aki, Hina Kagiyama, Nitori Kawashiro, Aya Shameimaru, Kanako Yasaka (Mountain of Faith)
+- Enemies: fairies and sunflower fairy from Touhou 10 ~ Mountain of Faith, sprites ripped by Saigyou R. ([The Spriters Resource](https://www.spriters-resource.com/pc_computer/touhoufuujinrokumountainoffaith/asset/51906/)). All rights belong to ZUN / Team Shanghai Alice. Unofficial fan work.
+- Boss sprites (coming): Shizuha Aki, Hina Kagiyama, Nitori Kawashiro, Aya Shameimaru, Kanako Yasaka (Mountain of Faith)
 - Icons: Calamity Icon - Terraria / Calamity Mod / Project Touhou
