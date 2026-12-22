@@ -7,7 +7,7 @@ Bombs never hurt anything: they only wipe enemy bullets."""
 
 from dataclasses import dataclass
 
-from .settings import PLAYER_BULLET_DAMAGE
+from .settings import BOMB_BOSS_DAMAGE, BOMB_ENEMY_DAMAGE, PLAYER_BULLET_DAMAGE
 
 
 @dataclass(frozen=True)
@@ -52,7 +52,9 @@ def _reimu(level, focused):
 
 
 def _marisa(level, focused):
-    bolt = dict(style="chars/marisa_bolt", damage=5, pierce=2, speed=22, scale=0.6)
+    # her focused bolts hit harder the more power she has
+    bolt = dict(style="chars/marisa_bolt", damage={0: 3, 1: 3, 2: 4, 3: 5, 4: 6}[level],
+                pierce=2, speed=22, scale=0.6)
     star = dict(style="chars/marisa_star", speed=17, scale=0.6, damage=3)
     if focused:
         return {
@@ -80,6 +82,8 @@ class Character:
     cooldown: tuple                 # (unfocused, focused) frames between volleys
     bomb: str                       # "ring" or "beam"
     bomb_frames: int                # invincibility while bombing
+    bomb_boss_damage: float         # HP per frame the bomb deals to a boss it overlaps
+    bomb_enemy_damage: float        # ... and to fairies
     blurb: tuple
     volley: callable
 
@@ -87,6 +91,7 @@ class Character:
 REIMU = Character(
     "reimu", "Reimu Hakurei", "Shrine Maiden", speed=5.0, slowdown=1.35,
     cooldown=(6, 3), bomb="ring", bomb_frames=150,
+    bomb_boss_damage=BOMB_BOSS_DAMAGE, bomb_enemy_damage=BOMB_ENEMY_DAMAGE,
     blurb=("Homing amulets that hunt targets.",
            "Steady speed, wide spread.",
            "Bomb: slow sealing ring."),
@@ -95,6 +100,7 @@ REIMU = Character(
 MARISA = Character(
     "marisa", "Marisa Kirisame", "Ordinary Magician", speed=6.4, slowdown=1.5,
     cooldown=(7, 4), bomb="beam", bomb_frames=120,
+    bomb_boss_damage=1.2, bomb_enemy_damage=2.0,
     blurb=("Fast mover. Focused bolts pierce.",
            "Strong straight-ahead damage.",
            "Bomb: wide beam sweep."),

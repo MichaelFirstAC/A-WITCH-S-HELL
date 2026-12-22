@@ -6,7 +6,7 @@ from .. import assets
 from ..debug import DebugTools
 from ..director import BossDirector
 from ..characters import REIMU
-from ..settings import (FPS, BOMB_BOSS_DAMAGE, BOMB_ENEMY_DAMAGE, DIFFICULTY_TIERS, GRAZE_SHRINK, PLAYER_START_BOMBS,
+from ..settings import (FPS, DIFFICULTY_TIERS, GRAZE_SHRINK, PLAYER_START_BOMBS,
                         PLAYER_START_LIVES, SCORE_BOMB_AT_CAP, SCORE_ENEMY,
                         SCORE_GRAZE, SCORE_LIFE_AT_CAP, SCORE_PICKUP_BIG,
                         SCORE_PICKUP_SMALL)
@@ -312,10 +312,10 @@ class PlayScene(Scene):
                 self.effects.add(Explosion(bullet.rect.center, Explosion.DEATH))
                 bullet.kill()
         for enemy in list(self.enemies):                # a light scorch, not a kill-all
-            if self.bomb.hits(enemy.rect) and enemy.take_damage(BOMB_ENEMY_DAMAGE):
+            if self.bomb.hits(enemy.rect) and enemy.take_damage(self.character.bomb_enemy_damage):
                 self._kill_enemy(enemy)
         if self.boss and self.bomb.hits(self.boss.hit_rect):
-            self.boss.damage(BOMB_BOSS_DAMAGE)
+            self.boss.damage(self.character.bomb_boss_damage)
 
     def _spawn_enemies(self):
         _, enh_limit, common_limit, common_gap, enh_gap, common_types, enh_types = self.tier
