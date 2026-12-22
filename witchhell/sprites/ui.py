@@ -167,7 +167,8 @@ class ScoreTab:
             self.power = min(POWER_MAX, self.power + points)
 
     def lose_life(self):
-        self.power = max(0, self.power - POWER_PER_LEVEL)
+        if self.power >= POWER_MAX:             # only full power costs a level
+            self.power = POWER_MAX - POWER_PER_LEVEL
         self.lives = max(0, self.lives - 1)
         if self.lives > 0:          # fresh bombs for the next life
             self.bombs = max(self.bombs, PLAYER_START_BOMBS)
