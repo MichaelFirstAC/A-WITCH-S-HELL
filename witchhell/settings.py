@@ -73,6 +73,7 @@ BOSS_BREAK_FRAMES = 40              # pause between phases
 BOSS_HP_PER_LOOP = 0.2              # +20% boss HP each time you beat the level
 BOSS_HP_MAX_MULT = 2.0
 BOSS_BULLET_SCALE = 0.7
+ENEMY_HP_FACTOR = 1.6                # fairy HP multiplier (shots got stronger with power)
 BOMB_BOSS_DAMAGE = 0.25               # HP per frame while a bomb overlaps the boss (a nudge, not a nuke)
 BOMB_ENEMY_DAMAGE = 0.5              # same for fairies
 SHOT_SCALE = 1.25                   # for the small shapes in assets/images/shots

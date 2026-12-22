@@ -6,7 +6,7 @@ import pygame
 from .. import assets
 from ..animation import Animation
 from ..geometry import angle_between
-from ..settings import PLAY_H, PLAY_W
+from ..settings import ENEMY_HP_FACTOR, PLAY_H, PLAY_W
 from .bullet import Bullet
 
 
@@ -38,7 +38,7 @@ class Enemy(pygame.sprite.Sprite):
     def __init__(self, bounds=(PLAY_W, PLAY_H)):
         super().__init__()
         self.bounds = bounds
-        self.hp = self.HP
+        self.hp = round(self.HP * ENEMY_HP_FACTOR)
 
         prefix = f"enemies/{self.SPRITE}_"
         self._idle = assets.sequence(prefix, self.IDLE_FRAMES, scale=self.SCALE)

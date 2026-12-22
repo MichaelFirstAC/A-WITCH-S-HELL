@@ -19,8 +19,8 @@ from .patterns import Aimed, Burst, Flower, Rain, Ring
 from .sprites.boss import BossSpec, Phase
 
 
-# Shots now scale with power level, so HP is sized for ~power 2 (20 points).
-POWER_HP_FACTOR = 1.5
+# Shots scale with power level; HP is sized so power 30 clears a phase in roughly 70% of its limit.
+POWER_HP_FACTOR = 2.6
 
 
 def _hp(seconds, stage, phase_no):
