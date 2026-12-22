@@ -158,4 +158,5 @@ All images and sounds are credited to their respective creators.
 - Background: Project Touhou 
 - Enemies: fairies and sunflower fairy from Touhou 10 ~ Mountain of Faith, sprites ripped by Saigyou R. ([The Spriters Resource](https://www.spriters-resource.com/pc_computer/touhoufuujinrokumountainoffaith/asset/51906/)). All rights belong to ZUN / Team Shanghai Alice. Unofficial fan work.
 - Boss sprites (coming): Shizuha Aki, Hina Kagiyama, Nitori Kawashiro, Aya Shameimaru, Kanako Yasaka (Mountain of Faith)
+- Title screen artwork: Touhou fan art from Zerochan (Touhou.full.2136719), artist not identified. Menu font: Touhou 10 Fonts sheet (ripped by Saigyou R.). The in-game Credits page lists everything.
 - Icons: Calamity Icon - Terraria / Calamity Mod / Project Touhou

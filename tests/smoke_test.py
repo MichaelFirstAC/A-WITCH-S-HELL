@@ -390,6 +390,21 @@ def test_dialogue_and_unlock():
     print("dialogue + unlock test passed")
 
 
+def test_menu_and_credits():
+    game, _ = new_game()
+    game.reset_to(MenuScene(game))
+    game.scene.draw(game.screen)
+    game.scene.handle_event(key(pygame.K_DOWN))
+    game.scene.handle_event(key(pygame.K_z))
+    assert game.scene.__class__.__name__ == "CreditsScene"
+    for _ in range(2000):                       # long enough to scroll through and loop
+        game.scene.update()
+    game.scene.draw(game.screen)
+    game.scene.handle_event(key(pygame.K_ESCAPE))
+    assert isinstance(game.scene, MenuScene)
+    print("menu + credits test passed")
+
+
 if __name__ == "__main__":
     test_flow()
     test_all_bosses()
@@ -398,3 +413,4 @@ if __name__ == "__main__":
     test_debug()
     test_characters()
     test_dialogue_and_unlock()
+    test_menu_and_credits()
