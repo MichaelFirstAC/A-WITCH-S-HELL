@@ -32,7 +32,7 @@ class Enemy(pygame.sprite.Sprite):
     DOWN_FRAMES = 0
     ACTIVE_FRAMES = 0
     COOL_RATE = 1
-    BULLET_SPEED = 3.6
+    BULLET_SPEED = 3.1
     ENHANCED = False         # "enhanced" fairies (types 1-3) drop more and can drop life/bomb
 
     def __init__(self, bounds=(PLAY_W, PLAY_H)):
@@ -214,7 +214,7 @@ class SpiralFairy(Enemy):
 class ScatterFairy(Enemy):
     """Type 4 common: single wildly inaccurate shots."""
     TYPE, HP, DOWN_FRAMES, ACTIVE_FRAMES, COOL_RATE = 4, 10, 50, 15, 3
-    BULLET_SPEED = 2.5
+    BULLET_SPEED = 2.3
     SPRITE = "fairy_blue"
     BULLET_SCALE = 0.6
 
@@ -226,7 +226,7 @@ class ScatterFairy(Enemy):
 class RingFairy(Enemy):
     """Type 5 common: six-way ring at a random rotation."""
     TYPE, HP, DOWN_FRAMES, ACTIVE_FRAMES, COOL_RATE = 5, 15, 40, 30, 12
-    BULLET_SPEED = 2.5
+    BULLET_SPEED = 2.3
     SPRITE = "fairy_green"
     BULLET_SCALE = 0.6
 
@@ -239,7 +239,7 @@ class OrbFairy(Enemy):
     """Type 6 common: a spinning yin-yang orb that drifts down and sprays a
     slow rotating eight-way ring. Tougher than the fairies, slower to shoot."""
     TYPE, HP, DOWN_FRAMES, ACTIVE_FRAMES, COOL_RATE = 6, 22, 55, 24, 8
-    BULLET_SPEED = 2.4
+    BULLET_SPEED = 2.2
     BULLET_SCALE = 0.6
     HIT_SCALE = 0.75
     BANKING = False
