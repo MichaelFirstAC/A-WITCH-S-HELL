@@ -1,11 +1,34 @@
+from functools import lru_cache
+
 import pygame
 
 from .. import assets
 from ..settings import SCREEN_H, SCREEN_W
 from .base import Scene
 
+ART_OFFSET = 70               # how far into the scaled artwork the window starts
 SELECTED = (255, 150, 120)
 NORMAL = (215, 215, 225)
+
+
+@lru_cache(maxsize=None)
+def backdrop(gradient=False, dim=0):
+    """The title artwork scaled to the window, framed to show most of the
+    characters. ``gradient`` darkens the left for the title text; ``dim``
+    (0-255) darkens everything, for screens with a lot of text on them."""
+    art = assets.opaque_image("title_art")
+    scale = SCREEN_H / art.get_height()
+    art = pygame.transform.smoothscale(art, (round(art.get_width() * scale), SCREEN_H))
+    out = art.subsurface((ART_OFFSET, 0, SCREEN_W, SCREEN_H)).copy()
+    shade = pygame.Surface((SCREEN_W, SCREEN_H), pygame.SRCALPHA)
+    if gradient:
+        for x in range(SCREEN_W):
+            alpha = max(0, round(170 * (1 - x / (SCREEN_W * 0.7))))
+            pygame.draw.line(shade, (10, 8, 20, alpha), (x, 0), (x, SCREEN_H))
+    if dim:
+        shade.fill((10, 8, 20, dim), special_flags=pygame.BLEND_RGBA_MAX)
+    out.blit(shade, (0, 0))
+    return out
 
 
 class MenuScene(Scene):
@@ -23,18 +46,7 @@ class MenuScene(Scene):
 
     @staticmethod
     def _build_background():
-        """Cover the window with the artwork (keeping the right side, where the
-        characters are) and darken the left so the title stays readable."""
-        art = assets.opaque_image("title_art")
-        scale = SCREEN_H / art.get_height()
-        art = pygame.transform.smoothscale(art, (round(art.get_width() * scale), SCREEN_H))
-        out = art.subsurface((art.get_width() - SCREEN_W, 0, SCREEN_W, SCREEN_H)).copy()
-        shade = pygame.Surface((SCREEN_W, SCREEN_H), pygame.SRCALPHA)
-        for x in range(SCREEN_W):
-            alpha = max(0, round(190 * (1 - x / (SCREEN_W * 0.75))))
-            pygame.draw.line(shade, (10, 8, 20, alpha), (x, 0), (x, SCREEN_H))
-        out.blit(shade, (0, 0))
-        return out
+        return backdrop(gradient=True)
 
     def start(self):
         from .levelselect import LevelSelectScene
