@@ -12,9 +12,9 @@ class Button(pygame.sprite.Sprite):
     """Text label that changes colour when selected. Both renders are cached,
     so selecting costs nothing per frame."""
 
-    def __init__(self, center, text, colour, callback=None, left=False):
+    def __init__(self, center, text, colour, callback=None, left=False, size=40):
         super().__init__()
-        font = assets.font(40)
+        font = assets.font(size)
         self._normal = font.render(text, True, colour)
         self._selected = font.render(text, True, TOMATO)
         self.text = text
@@ -37,9 +37,9 @@ class ButtonMenu:
 
     Replaces the three copy-pasted menu loops of the original game."""
 
-    def __init__(self, entries, colour=WHITE, left=False):
+    def __init__(self, entries, colour=WHITE, left=False, size=40):
         """``entries``: iterable of ``(text, (x, y), callback)``."""
-        self.buttons = [Button(pos, text, colour, cb, left) for text, pos, cb in entries]
+        self.buttons = [Button(pos, text, colour, cb, left, size) for text, pos, cb in entries]
         self.group = pygame.sprite.Group(self.buttons)
         self.index = 0
         self._refresh()

@@ -20,8 +20,8 @@ class LevelSelectScene(Scene):
 
     def on_enter(self):
         self.menu = ButtonMenu([
-            (self._label(st), (30, 84 + 40 * i), (lambda st=st: self.play(st)))
-            for i, st in enumerate(STAGES)], colour=GREY, left=True)
+            (self._label(st), (30, 84 + 32 * i), (lambda st=st: self.play(st)))
+            for i, st in enumerate(STAGES)], colour=GREY, left=True, size=24)
         self.menu.index = self._start_index
         self.menu._refresh()
         self._portraits = {}
@@ -92,12 +92,9 @@ class LevelSelectScene(Scene):
         # Main boss in front; a sub-boss stands behind, shifted left. The pair
         # is centred as a group in the space right of the menu.
         pics = [self._portrait(b.key) for b in reversed(stage.bosses)]     # front first
-        if len(pics) > 1:                      # a pair is drawn a little smaller
-            pics = [pygame.transform.smoothscale(p, (round(p.get_width() * 0.85),
-                                                     round(p.get_height() * 0.85))) for p in pics]
-        shift = 160
+        shift = 130
         group_w = pics[0].get_width() + shift * (len(pics) - 1)
-        left = 490 - group_w // 2
+        left = 500 - group_w // 2
         for i in reversed(range(len(pics))):                                # back to front
             portrait = pics[i]
             if self.locked(stage):
