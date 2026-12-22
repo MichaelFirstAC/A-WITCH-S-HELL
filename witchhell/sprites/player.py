@@ -34,6 +34,7 @@ class Player(pygame.sprite.Sprite):
         self.focused = False
         self.firing = False
         self.invincible = 0
+        self._lock = 0
         self._cooldown = 0
         self.respawn()
 
@@ -42,13 +43,15 @@ class Player(pygame.sprite.Sprite):
         """Drop below the screen and rise back up, briefly untouchable."""
         self.rect.center = (PLAY_W // 2, PLAY_H + 4 * self.rect.height)
         self.invincible = PLAYER_INVINCIBLE_FRAMES
+        self._lock = PLAYER_RESPAWN_LOCK_FRAMES
         self.firing = False
         self.focused = False
 
     @property
     def locked(self):
-        """True while rising from below; input is ignored."""
-        return self.invincible >= PLAYER_INVINCIBLE_FRAMES - PLAYER_RESPAWN_LOCK_FRAMES
+        """True while rising from below; input is ignored. (Tracked on its
+        own: a bomb's long invincibility must not count as a respawn.)"""
+        return self._lock > 0
 
     @property
     def vulnerable(self):
@@ -88,6 +91,7 @@ class Player(pygame.sprite.Sprite):
     def update(self):
         if self.locked:
             self.rect.centery -= PLAYER_RESPAWN_RISE
+            self._lock -= 1
         else:
             speed = self.speed
             if self.focused:

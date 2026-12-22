@@ -250,7 +250,7 @@ def test_debug():
     assert play.hud.lives == 3, "god mode should prevent deaths"
 
     play.handle_event(key(pygame.K_F2))               # god off
-    play.player.invincible = 0
+    play.player.invincible = 0; play.player._lock = 0
     play.player.rect.center = next(iter(play.enemies)).rect.center
     step(game, 2)
     assert play.hud.lives < 3, "should be vulnerable without god mode"
@@ -290,7 +290,7 @@ def test_debug():
     play.handle_event(key(pygame.K_F4))
     for _ in range(3):
         play.bomb = None
-        play.player.invincible = 0
+        play.player.invincible = 0; play.player._lock = 0
         play.handle_event(key(pygame.K_x))
     assert play.hud.bombs == 3
 
@@ -309,7 +309,7 @@ def test_characters():
         play.dialogue_enabled = False
         game.push(play)
         assert play.hud.power_level == 1
-        play.player.invincible = 0          # skip the opening rise
+        play.player.invincible = 0; play.player._lock = 0          # skip the opening rise
         counts = []
         for power in (0, 10, 20, 30, 40):
             play.hud.power = power
@@ -342,9 +342,12 @@ def test_characters():
                 break
         hp = boss.phase_hp
         play.bomb = None
-        play.player.invincible = 0
+        play.player.invincible = 0; play.player._lock = 0
         play._use_bomb()
         assert play.bomb is not None
+        y0 = play.player.rect.centery
+        play.update()
+        assert not play.player.locked and play.player.rect.centery == y0, 'bomb must not move the player'
         for _ in range(70):
             play.update()
             play.draw(game.screen)

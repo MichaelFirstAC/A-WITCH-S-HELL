@@ -33,7 +33,7 @@ BULLET_SPRITES = {2: "round0_blue", 3: "round3_red", 4: "round0_green",
 
 # Shapes whose sprite points "up" (or right) and so must turn to face their
 # heading. name token -> the sprite's own heading in degrees (CCW from +x).
-FACING = {"rice": 90, "knife": 90, "capsule": 90,
+FACING = {"rice": 90, "knife": 90, "capsule": 90, "chars/reimu_card": 0,
           "chars/reimu_needle": 0, "chars/marisa_star": 0, "chars/marisa_bolt": 0}
 
 

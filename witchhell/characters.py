@@ -27,20 +27,20 @@ def _spread(angles, **kw):
 
 
 def _reimu(level, focused):
-    card = dict(style="chars/reimu_card")
-    needle = dict(style="chars/reimu_needle", damage=1, homing=7.0, speed=15, scale=0.9)
+    card = dict(style="chars/reimu_card", scale=1.3)
+    needle = dict(style="chars/reimu_needle", damage=1, homing=7.0, speed=15, scale=1.2)
     if focused:
         shots = {
             0: [Shot(**card)],
-            1: [Shot(dx=-5, **card), Shot(dx=5, **card)],
-            2: [Shot(dx=-5, **card), Shot(dx=5, **card),
-                Shot(angle=100, dx=-12, **needle), Shot(angle=80, dx=12, **needle)],
-            3: [Shot(dx=-9, **card), Shot(**card), Shot(dx=9, **card),
-                Shot(angle=100, dx=-14, **needle), Shot(angle=80, dx=14, **needle)],
-            4: [Shot(dx=-12, **card), Shot(dx=-4, **card), Shot(dx=4, **card),
-                Shot(dx=12, **card),
-                Shot(angle=105, dx=-16, **needle), Shot(angle=95, dx=-8, **needle),
-                Shot(angle=85, dx=8, **needle), Shot(angle=75, dx=16, **needle)],
+            1: [Shot(dx=-11, **card), Shot(dx=11, **card)],
+            2: [Shot(dx=-11, **card), Shot(dx=11, **card),
+                Shot(angle=100, dx=-26, **needle), Shot(angle=80, dx=26, **needle)],
+            3: [Shot(dx=-19, **card), Shot(**card), Shot(dx=19, **card),
+                Shot(angle=100, dx=-30, **needle), Shot(angle=80, dx=30, **needle)],
+            4: [Shot(dx=-30, **card), Shot(dx=-10, **card), Shot(dx=10, **card),
+                Shot(dx=30, **card),
+                Shot(angle=105, dx=-38, **needle), Shot(angle=95, dx=-20, **needle),
+                Shot(angle=85, dx=20, **needle), Shot(angle=75, dx=38, **needle)],
         }
         return shots[level]
     spread = {0: (80, 90, 100), 1: (80, 90, 100), 2: (70, 80, 90, 100, 110),
@@ -52,18 +52,18 @@ def _reimu(level, focused):
 
 
 def _marisa(level, focused):
-    bolt = dict(style="chars/marisa_bolt", damage=3, pierce=2, speed=22, scale=0.9)
+    bolt = dict(style="chars/marisa_bolt", damage=3, pierce=2, speed=22, scale=0.8)
     star = dict(style="chars/marisa_star", speed=17, scale=0.8)
     if focused:
         return {
             0: [Shot(**bolt)],
-            1: [Shot(dx=-6, **bolt), Shot(dx=6, **bolt)],
-            2: [Shot(dx=-8, **bolt), Shot(**bolt), Shot(dx=8, **bolt)],
-            3: [Shot(dx=-10, **bolt), Shot(**bolt), Shot(dx=10, **bolt),
-                Shot(angle=96, dx=-16, **star), Shot(angle=84, dx=16, **star)],
-            4: [Shot(dx=-14, **bolt), Shot(dx=-5, **bolt), Shot(dx=5, **bolt),
-                Shot(dx=14, **bolt), Shot(angle=98, dx=-18, **star),
-                Shot(angle=82, dx=18, **star)],
+            1: [Shot(dx=-11, **bolt), Shot(dx=11, **bolt)],
+            2: [Shot(dx=-14, **bolt), Shot(**bolt), Shot(dx=14, **bolt)],
+            3: [Shot(dx=-16, **bolt), Shot(**bolt), Shot(dx=16, **bolt),
+                Shot(angle=96, dx=-26, **star), Shot(angle=84, dx=26, **star)],
+            4: [Shot(dx=-24, **bolt), Shot(dx=-8, **bolt), Shot(dx=8, **bolt),
+                Shot(dx=24, **bolt), Shot(angle=98, dx=-32, **star),
+                Shot(angle=82, dx=32, **star)],
         }[level]
     spread = {0: (84, 90, 96), 1: (80, 90, 100), 2: (75, 83, 90, 97, 105),
               3: (75, 83, 90, 97, 105), 4: (66, 75, 83, 90, 97, 105, 114)}[level]
