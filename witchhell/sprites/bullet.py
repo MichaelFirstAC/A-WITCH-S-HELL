@@ -36,8 +36,9 @@ class Bullet(pygame.sprite.Sprite):
         self._curved = bool(accel or turn)
         # Sheet bullets carry a soft glow; only the bright core should hurt.
         if isinstance(style, str):
-            glow = not style.startswith("chars/")       # sheet shapes: trim the soft edge
-            self._inset = -round(min(self.rect.size) * 0.3) if glow else 0
+            # sheet shapes: trim the soft glow; player shots: a tight core
+            frac = 0.25 if style.startswith("chars/") else 0.3
+            self._inset = -round(min(self.rect.size) * frac)
         else:
             self._inset = -round(self.rect.width * 0.4) if style in assets.BULLET_SPRITES else 0
         self._graze_timer = 0

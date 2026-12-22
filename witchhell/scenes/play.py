@@ -260,7 +260,7 @@ class PlayScene(Scene):
     def _bullets_hit_enemies(self):
         for bullet in list(self.player_bullets):
             for enemy in self.enemies:
-                if enemy.hit_rect.colliderect(bullet.rect) and self._hit(bullet, id(enemy)):
+                if enemy.hit_rect.colliderect(bullet.hit_rect) and self._hit(bullet, id(enemy)):
                     if enemy.take_damage(bullet.damage):
                         self._kill_enemy(enemy)
                     if not bullet.alive():
@@ -272,7 +272,7 @@ class PlayScene(Scene):
             return
         target = boss.hit_rect
         for bullet in self.player_bullets:
-            if bullet.rect.colliderect(target) and self._hit(bullet, id(boss)):
+            if bullet.hit_rect.colliderect(target) and self._hit(bullet, id(boss)):
                 boss.damage(bullet.damage)   # shots are absorbed even if the boss can't be hurt
 
     def _kill_enemy(self, enemy):

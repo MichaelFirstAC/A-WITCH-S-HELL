@@ -27,8 +27,8 @@ def _spread(angles, **kw):
 
 
 def _reimu(level, focused):
-    card = dict(style="chars/reimu_card", scale=1.3)
-    needle = dict(style="chars/reimu_needle", damage=1, homing=7.0, speed=15, scale=1.2)
+    card = dict(style="chars/reimu_card", scale=0.9)
+    needle = dict(style="chars/reimu_needle", damage=1, homing=7.0, speed=15, scale=0.85)
     if focused:
         shots = {
             0: [Shot(**card)],
@@ -52,8 +52,8 @@ def _reimu(level, focused):
 
 
 def _marisa(level, focused):
-    bolt = dict(style="chars/marisa_bolt", damage=3, pierce=2, speed=22, scale=0.8)
-    star = dict(style="chars/marisa_star", speed=17, scale=0.8)
+    bolt = dict(style="chars/marisa_bolt", damage=5, pierce=2, speed=22, scale=0.6)
+    star = dict(style="chars/marisa_star", speed=17, scale=0.6, damage=3)
     if focused:
         return {
             0: [Shot(**bolt)],
