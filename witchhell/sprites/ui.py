@@ -8,6 +8,20 @@ from ..settings import (MAX_BOMBS, MAX_LIVES, PANEL_W, PLAYER_START_BOMBS, PLAY_
                         TOMATO, WHITE)
 
 
+def wrap_text(font, text, width):
+    """Split ``text`` on spaces into lines no wider than ``width`` pixels (a
+    single word longer than that stays on its own line)."""
+    lines, line = [], ""
+    for word in text.split():
+        trial = f"{line} {word}".strip()
+        if line and font.size(trial)[0] > width:
+            lines.append(line)
+            line = word
+        else:
+            line = trial
+    return lines + [line] if line else lines
+
+
 class Button(pygame.sprite.Sprite):
     """Text label that changes colour when selected. Both renders are cached,
     so selecting costs nothing per frame."""
@@ -261,8 +275,11 @@ class BossBar:
         timer = self._text(f"{seconds:02d}", WHITE if seconds > 10 else TOMATO)
         surface.blit(timer, (self.X + self.W - timer.get_width() - 14 * boss.phases_left - 8, 10))
         if boss.phase.name and boss.state == boss.ACTIVE:
-            text = self._text(boss.phase.name, (255, 235, 150))
-            surface.blit(text, (self.X + self.W - text.get_width(), self.Y + 9))
+            y = self.Y + 9
+            for part in wrap_text(self._font, boss.phase.name, self.W - 60):
+                text = self._text(part, (255, 235, 150))
+                surface.blit(text, (self.X + self.W - text.get_width(), y))
+                y += text.get_height() + 2
 
 
 class Banner:
@@ -274,9 +291,11 @@ class Banner:
         self._small = assets.font(24)
 
     def show(self, title, subtitle="", frames=90, y=150, colour=WHITE):
-        lines = [self._big.render(title, True, colour)]
+        limit = PLAY_W - 40                 # long spell names wrap instead of clipping
+        lines = [self._big.render(t, True, colour) for t in wrap_text(self._big, title, limit)]
         if subtitle:
-            lines.append(self._small.render(subtitle, True, (255, 235, 150)))
+            lines += [self._small.render(t, True, (255, 235, 150))
+                      for t in wrap_text(self._small, subtitle, limit)]
         self._items.append([lines, frames, frames, y])
 
     def update(self):
