@@ -64,19 +64,18 @@ class Bomb:
 
 class BeamBomb:
     """A wide beam straight up from the player that wipes bullets for a short
-    time. It follows the player sideways and, like every bomb, only scorches
-    what it touches. Drawn procedurally: nested glowing bands that shimmer."""
+    time. It follows the player sideways and, like every bomb, hurts nothing."""
 
     WIDTH = 150
     FRAMES = 55
-    BANDS = ((1.00, (255, 90, 60)), (0.78, (255, 170, 60)),
-             (0.55, (255, 240, 120)), (0.28, (255, 255, 255)))
 
     def __init__(self, player):
         self.player = player
         self.center = pygame.Vector2(player.rect.center)
         self.age = 0
         self.alive = True
+        strip = assets.image("chars/marisa_beam")          # 256x16, a horizontal beam
+        self._beam = pygame.transform.rotate(pygame.transform.scale(strip, (256, self.WIDTH)), 90)
 
     def update(self):
         self.age += 1
@@ -92,16 +91,18 @@ class BeamBomb:
         length = int(self.center.y)
         if length <= 0:
             return
-        grow = min(1.0, self.age / 6)                       # snaps open
+        x = int(self.center.x - self.WIDTH / 2)
         fade = min(1.0, (self.FRAMES - self.age) / 12)
-        layer = pygame.Surface((self.WIDTH, length + self.WIDTH), pygame.SRCALPHA)   # cap hangs off-screen
-        for i, (frac, colour) in enumerate(self.BANDS):
-            shimmer = 1 + 0.06 * math.sin(self.age * 1.3 + i * 1.7)
-            w = max(2, round(self.WIDTH * frac * grow * shimmer))
-            rect = pygame.Rect(0, 0, w, length + self.WIDTH)
-            rect.centerx = self.WIDTH // 2
-            pygame.draw.rect(layer, (*colour, round(160 * fade)), rect, border_radius=w // 2)
-        surface.blit(layer, (int(self.center.x - self.WIDTH / 2), -self.WIDTH))
+        beam = self._beam
+        clip = surface.get_clip()
+        surface.set_clip(pygame.Rect(0, 0, PLAY_W, length))
+        beam.set_alpha(round(235 * fade))
+        offset = (self.age * 40) % beam.get_height()
+        y = length - beam.get_height() + offset
+        while y > -beam.get_height():
+            surface.blit(beam, (x, y))
+            y -= beam.get_height()
+        surface.set_clip(clip)
 
 
 class Cloud(pygame.sprite.Sprite):
