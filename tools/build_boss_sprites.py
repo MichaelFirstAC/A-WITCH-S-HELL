@@ -37,7 +37,6 @@ BOSSES = {
 EXTRAS = {
     "kanako_aura": (298, 792, 250, 250),            # flower-circle invincibility effect
     "seal": (44, 1508, 70, 66),                     # hexagram magic circle
-    "onbashira": (340, 1170, 150, 50),              # the two pillars
     "frog": (850, 820, 235, 320),                   # Suwako's frog
 }
 
@@ -57,6 +56,21 @@ def cut_extra(sheet, name, region):
         img = out
     pygame.image.save(img, str(OUT.parent / f"{name}.png"))
     print(f"{name}: {img.get_width()}x{img.get_height()}")
+
+
+def cut_onbashira():
+    """Kanako's four pillars. The ripped pose sheet (Th10KanakoYasakaOnbashira)
+    shows them fanned out behind her; keep the left half, drop the rope and
+    Kanako (columns past ``KEEP``) and mirror it so the fan is symmetric. The
+    inner ends overlap behind the boss sprite."""
+    sheet = pygame.image.load(str(SHEET.parent / "Th10KanakoYasakaOnbashira.png")).convert_alpha()
+    keep, overlap = 54, 14
+    half = sheet.subsurface((0, 0, keep, sheet.get_height())).copy()
+    out = pygame.Surface((2 * keep + overlap, sheet.get_height()), pygame.SRCALPHA)
+    out.blit(half, (0, 0))
+    out.blit(pygame.transform.flip(half, True, False), (keep + overlap, 0))
+    pygame.image.save(out, str(OUT.parent / "onbashira.png"))
+    print(f"onbashira: {out.get_width()}x{out.get_height()}")
 
 
 def cut_orbs(sheet):
@@ -101,6 +115,7 @@ def main():
     for name, region in EXTRAS.items():
         cut_extra(sheet, name, region)
     cut_orbs(sheet)
+    cut_onbashira()
 
 
 if __name__ == "__main__":
