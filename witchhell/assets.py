@@ -99,7 +99,6 @@ def frames(prefix, count, mirror=False, scale=1):
     return tuple(_sprite(f"{prefix}{i}", mirror, scale) for i in range(count))
 
 
-@lru_cache(maxsize=None)
 class _Face:
     """pygame.font.Font look-alike backed by the bitmap font, so every
     ``assets.font(size).render(text, aa, colour)`` call picks up the Touhou 10
@@ -118,6 +117,7 @@ class _Face:
         return 14 * self.scale
 
 
+@lru_cache(maxsize=None)
 def font(size=40):
     return _Face(2 if size >= 32 else 1)
 

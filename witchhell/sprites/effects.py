@@ -15,10 +15,11 @@ class Explosion(pygame.sprite.Sprite):
     DEATH = ("death", 4)
     BURST = ("burst", 3)
 
-    def __init__(self, center, kind=DEATH):
+    def __init__(self, center, kind=DEATH, scale=1):
         super().__init__()
         prefix, count = kind
-        self.anim = Animation(assets.frames(prefix, count), ticks_per_frame=2, loop=False)
+        self.anim = Animation(assets.frames(prefix, count, scale=scale),
+                              ticks_per_frame=2, loop=False)
         self.image = self.anim.image
         self.rect = self.image.get_rect(center=center)
 

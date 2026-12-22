@@ -58,6 +58,7 @@ class Boss(pygame.sprite.Sprite):
         super().__init__()
         self.spec = spec
         self.hp_mult = hp_mult
+        self.flash = 0              # frames of white hit-flash left
         key = spec.key
         self._idle = tuple(assets.image(n) for n in _strip(key, 0))
         row, cols = spec.bank
@@ -135,6 +136,7 @@ class Boss(pygame.sprite.Sprite):
         if self.invulnerable:
             return
         self.phase_hp -= amount
+        self.flash = 3
         if self.phase_hp <= 0:
             self._end_phase("hp")
 
@@ -188,10 +190,16 @@ class Boss(pygame.sprite.Sprite):
             img = self._aura_cache[key]
             surface.blit(img, img.get_rect(center=(self.rect.centerx, self.rect.centery + dy)))
         surface.blit(self.image, self.rect)
+        if self.flash:                                  # shots are landing: flash white
+            glow = pygame.mask.from_surface(self.image).to_surface(
+                setcolor=(255, 255, 255, 120 + 40 * self.flash), unsetcolor=(0, 0, 0, 0))
+            surface.blit(glow, self.rect)
 
     # -- per-frame --------------------------------------------------------
     def update(self, target=(0, 0)):
         """Advance one frame and return any bullets fired."""
+        if self.flash:
+            self.flash -= 1
         if self.state == self.DEAD:
             return []
         if self.state == self.ENTERING:

@@ -254,8 +254,10 @@ class PlayScene(Scene):
         if target_id in bullet.hit_ids:
             return False
         bullet.hit_ids.add(target_id)
-        if self.frames % 2 == 0:
-            self.effects.add(Explosion(bullet.rect.center, Explosion.BURST))
+        # Piercing shots keep flying, so give them a bigger spark: it is how you
+        # can tell they are landing.
+        self.effects.add(Explosion(bullet.rect.center, Explosion.BURST,
+                                   scale=2.2 if bullet.pierce else 1))
         if len(bullet.hit_ids) > bullet.pierce:
             bullet.kill()
         return True
