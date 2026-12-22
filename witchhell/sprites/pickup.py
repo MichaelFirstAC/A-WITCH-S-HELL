@@ -6,6 +6,9 @@ from .. import assets
 from ..settings import PLAY_H
 
 POINT_SMALL, POINT_BIG, LIFE, BOMB, POWER_SMALL, POWER_BIG = range(6)
+# Icons from the Objects sheet (assets/images/items)
+ICONS = {POINT_SMALL: "point_small", POINT_BIG: "point_big", LIFE: "full", BOMB: "bomb_small",
+         POWER_SMALL: "power_small", POWER_BIG: "power_big"}
 
 
 class Pickup(pygame.sprite.Sprite):
@@ -20,12 +23,7 @@ class Pickup(pygame.sprite.Sprite):
     def __init__(self, center, kind):
         super().__init__()
         self.kind = kind
-        if kind == POWER_SMALL:
-            self.image = assets.scaled_image("items/power_small", 0.9)
-        elif kind == POWER_BIG:
-            self.image = assets.scaled_image("items/power_big", 0.75)
-        else:
-            self.image = assets.scaled_image(f"drop{kind}", 0.65)
+        self.image = assets.image(f"items/{ICONS[kind]}")
         self.rect = self.image.get_rect(center=center)
         self._dx = random.randrange(-3, 4)
         self._dy = random.randrange(-2, 3)
