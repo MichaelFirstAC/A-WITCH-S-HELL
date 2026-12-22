@@ -139,7 +139,8 @@ def test_flow():
     # level select -> back to main menu -> erase
     game.scene.handle_event(key(pygame.K_ESCAPE))
     assert isinstance(game.scene, MenuScene)
-    game.scene.handle_event(key(pygame.K_DOWN))
+    game.scene.handle_event(key(pygame.K_DOWN))       # Credits
+    game.scene.handle_event(key(pygame.K_DOWN))       # Erase Data
     game.scene.handle_event(key(pygame.K_z))
     assert game.scores.get("stage2") == 0 and json.loads(tmp.read_text()) == {}
     print("flow test passed")
