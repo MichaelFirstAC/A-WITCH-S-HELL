@@ -119,3 +119,52 @@ def play_music(filename, volume, loops=-1):
     pygame.mixer.music.load(str(ASSETS / "sounds" / filename))
     pygame.mixer.music.set_volume(volume)
     pygame.mixer.music.play(loops)
+
+
+class BitmapFont:
+    """The outlined Touhou 10 font (cut by tools/build_font.py). Proportional,
+    white with a dark outline, so it can be tinted with ``colour``."""
+
+    SPACE = 6
+    GAP = 1
+
+    def __init__(self):
+        self._cache = {}
+
+    @staticmethod
+    @lru_cache(maxsize=None)
+    def _glyph(ch):
+        try:
+            return image(f"font/g{ord(ch)}")
+        except (FileNotFoundError, pygame.error):
+            return None
+
+    def size(self, text, scale=1):
+        width = sum((g.get_width() if (g := self._glyph(ch)) else self.SPACE) + self.GAP
+                    for ch in text)
+        return max(0, width - self.GAP) * scale, 14 * scale
+
+    def render(self, text, scale=1, colour=None):
+        key = (text, scale, colour)
+        if key not in self._cache:
+            w, h = self.size(text, 1)
+            surf = pygame.Surface((max(1, w), h), pygame.SRCALPHA)
+            x = 0
+            for ch in text:
+                g = self._glyph(ch)
+                if g:
+                    surf.blit(g, (x, 0))
+                    x += g.get_width() + self.GAP
+                else:
+                    x += self.SPACE + self.GAP
+            if colour:
+                surf.fill((*colour, 255), special_flags=pygame.BLEND_RGBA_MULT)
+            if scale != 1:
+                surf = pygame.transform.scale(surf, (surf.get_width() * scale, h * scale))
+            self._cache[key] = surf
+        return self._cache[key]
+
+
+@lru_cache(maxsize=None)
+def bitmap_font():
+    return BitmapFont()
