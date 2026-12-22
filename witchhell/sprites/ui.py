@@ -128,8 +128,11 @@ class ScoreTab:
         self.lives = lives
         self.bombs = bombs
         self.character_key = "reimu"          # set by the play scene (portrait in the panel)
-        self._life_icons = assets.frames("life", 2, scale=0.8)
-        self._bomb_icons = assets.frames("bomb", 2, scale=0.8)
+        # Touhou-style stars: red for lives, green for bombs, grey when spent.
+        grey = assets.scaled_image("hud/star_grey", 0.7).copy()
+        grey.fill((110, 110, 110, 255), special_flags=pygame.BLEND_RGBA_MULT)
+        self._life_icons = [grey, assets.scaled_image("hud/star_red", 0.7)]
+        self._bomb_icons = [grey, assets.scaled_image("hud/star_green", 0.7)]
         self._font = assets.font(24)
         self._colour = WHITE
         self._flash_timer = self.FLASH_FRAMES
@@ -199,10 +202,10 @@ class ScoreTab:
             image.blit(self._font.render(text, True, WHITE), (12, y))
         for i in range(MAX_LIVES):
             icon = self._life_icons[1 if self.lives > i else 0]
-            image.blit(icon, (12 + 31 * i, 106))
+            image.blit(icon, (12 + 26 * i, 108))
         for i in range(MAX_BOMBS):
             icon = self._bomb_icons[1 if self.bombs > i else 0]
-            image.blit(icon, (12 + 31 * i, 150))
+            image.blit(icon, (12 + 26 * i, 152))
         # Power: four segments, each one level, plus the exact number.
         label = "POWER  MAX" if self.power >= POWER_MAX else f"POWER  {self.power / 10:.1f}"
         image.blit(self._font.render(label, True, WHITE), (12, 184))

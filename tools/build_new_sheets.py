@@ -171,6 +171,10 @@ def objects(sheet):
         img = tight(sheet, rect)
         if img:
             save(img, "items", name)
+    # HUD stars: the row of eight glowing stars (grey, red, magenta, purple,
+    # blue, cyan, green, yellow), 32px apart.
+    for name, col in {"grey": 0, "red": 1, "green": 5}.items():
+        save(sheet.subsurface((8 + 32 * col, 276, 32, 29)).copy(), "hud", f"star_{name}")
     for name, rect in {"seal_big": (398, 20, 130, 130)}.items():
         save(tight(sheet, rect), "chars", name)
 
