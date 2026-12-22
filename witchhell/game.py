@@ -1,3 +1,5 @@
+import os
+
 import pygame
 
 from . import assets
@@ -13,6 +15,8 @@ class Game:
     ``pop`` / ``replace`` / ``reset_to`` here to move between screens."""
 
     def __init__(self, debug=False):
+        # Scale the 640x480 canvas with nearest-neighbour, never a blurry filter.
+        os.environ.setdefault("SDL_HINT_RENDER_SCALE_QUALITY", "0")
         pygame.mixer.pre_init(44100, -16, 2, 512)   # small buffer = low latency
         pygame.init()
         pygame.mixer.set_num_channels(24)           # fixes dropped sound effects

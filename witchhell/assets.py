@@ -178,6 +178,11 @@ class BitmapFont:
             if colour:
                 surf.fill((*colour, 255), special_flags=pygame.BLEND_RGBA_MULT)
             if scale != 1:
+                # the sheet's glyphs are anti-aliased; enlarged, that reads as blur.
+                # Snap partial alpha to on/off first so the big letters stay crisp.
+                solid = pygame.mask.from_surface(surf, 110).to_surface(
+                    setcolor=(255, 255, 255, 255), unsetcolor=(0, 0, 0, 0))
+                surf.blit(solid, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
                 surf = pygame.transform.scale(surf, (surf.get_width() * scale, h * scale))
             self._cache[key] = surf
         return self._cache[key]
