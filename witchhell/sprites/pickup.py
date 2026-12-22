@@ -21,11 +21,11 @@ class Pickup(pygame.sprite.Sprite):
         super().__init__()
         self.kind = kind
         if kind == POWER_SMALL:
-            self.image = assets.scaled_image("items/power_small", 1.5)
+            self.image = assets.scaled_image("items/power_small", 0.9)
         elif kind == POWER_BIG:
-            self.image = assets.scaled_image("items/power_big", 1.5)
+            self.image = assets.scaled_image("items/power_big", 0.75)
         else:
-            self.image = assets.image(f"drop{kind}")
+            self.image = assets.scaled_image(f"drop{kind}", 0.65)
         self.rect = self.image.get_rect(center=center)
         self._dx = random.randrange(-3, 4)
         self._dy = random.randrange(-2, 3)
