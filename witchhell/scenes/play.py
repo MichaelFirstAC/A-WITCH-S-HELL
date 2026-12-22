@@ -46,7 +46,7 @@ class PlayScene(Scene):
 
         self.background = StageBackground(self.spec.key)
         self.spellbg = SpellBackdrop()
-        self.clouds = pygame.sprite.Group(Cloud() for _ in range(4))
+        self.clouds = pygame.sprite.Group()     # drifting clouds were removed (distracting)
         self.player = Player(self.character)
         self.hitbox = Hitbox(self.player)
         self.hud = ScoreTab(self.game.scores.get(self.spec.key),
