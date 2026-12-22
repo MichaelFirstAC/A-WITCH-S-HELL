@@ -86,7 +86,8 @@ class LevelSelectScene(Scene):
             self.menu.selected.callback()
 
     def draw(self, surface):
-        surface.fill((14, 18, 26))
+        from .menu import backdrop
+        surface.blit(backdrop(dim=190), (0, 0))
         stage = self.spec
         # Main boss in front; a sub-boss stands behind, shifted left. The pair
         # is centred as a group in the space right of the menu.

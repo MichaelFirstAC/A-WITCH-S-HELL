@@ -60,7 +60,8 @@ class CharacterSelectScene(Scene):
             self.back()
 
     def draw(self, surface):
-        surface.fill((14, 18, 26))
+        from .menu import backdrop
+        surface.blit(backdrop(dim=200), (0, 0))
         surface.blit(self._title, (30, 24))
         sub = self._font.render(f"{self.stage.label}  {self.stage.place}", True, GREY)
         surface.blit(sub, (30, 62))

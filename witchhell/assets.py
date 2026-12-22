@@ -100,8 +100,26 @@ def frames(prefix, count, mirror=False, scale=1):
 
 
 @lru_cache(maxsize=None)
+class _Face:
+    """pygame.font.Font look-alike backed by the bitmap font, so every
+    ``assets.font(size).render(text, aa, colour)`` call picks up the Touhou 10
+    lettering. Sizes of 32+ are drawn double."""
+
+    def __init__(self, scale):
+        self.scale = scale
+
+    def render(self, text, antialias=True, colour=(255, 255, 255), background=None):
+        return bitmap_font().render(text, self.scale, tuple(colour)[:3])
+
+    def size(self, text):
+        return bitmap_font().size(text, self.scale)
+
+    def get_height(self):
+        return 14 * self.scale
+
+
 def font(size=40):
-    return pygame.font.Font(str(_FONT_FILE), size)
+    return _Face(2 if size >= 32 else 1)
 
 
 @lru_cache(maxsize=None)
