@@ -53,9 +53,9 @@ def _reimu(level, focused):
 
 def _marisa(level, focused):
     # her focused bolts hit harder the more power she has
-    bolt = dict(style="chars/marisa_bolt", damage={0: 3, 1: 3, 2: 4, 3: 5, 4: 6}[level],
+    bolt = dict(style="chars/marisa_bolt", damage={0: 4, 1: 4, 2: 5, 3: 6, 4: 8}[level],
                 pierce=2, speed=22, scale=0.6)
-    star = dict(style="chars/marisa_star", speed=17, scale=0.6, damage=3)
+    star = dict(style="chars/marisa_star", speed=17, scale=0.6, damage=4)
     if focused:
         return {
             0: [Shot(**bolt)],
