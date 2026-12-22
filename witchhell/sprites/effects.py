@@ -152,12 +152,25 @@ STAGE_ART = {
     "stage3": ("s3_base", 1.2, "s3_fg", 2.0, 60),
     "stage4": ("s4_base", 1.6, "s4_fg", 3.0, 80),
     "stage5": ("s5_base", 1.0, "s5_fg", 1.8, 70),
-    "stage6": ("s6_base", 0.8, "s6_fg", 1.4, 60),
+    "stage6": ("s6_base", 0.0, "s6_fg", 1.4, 60),     # a still lakeside scene
     "extra": ("extra_base", 1.2, "extra_fg", 2.4, 70),
 }
 # boss sprite key -> which spell card backdrop it uses
 SPELL_ART = {"shizuha": "s1", "minoriko": "s1", "hina": "s2", "nitori": "s3",
              "momiji": "s4", "aya": "s4", "sanae": "s5", "kanako": "s6", "suwako": "extra"}
+
+
+def _flatten(img):
+    """Fill a texture's transparent edges with its own average colour so
+    tiling it doesn't leave black blobs."""
+    small = pygame.transform.smoothscale(img, (16, 16))
+    px = [small.get_at((x, y)) for x in range(16) for y in range(16)]
+    solid = [p for p in px if p.a > 200] or px
+    avg = tuple(sum(p[i] for p in solid) // len(solid) for i in range(3))
+    flat = pygame.Surface(img.get_size(), pygame.SRCALPHA)
+    flat.fill((*avg, 255))
+    flat.blit(img, (0, 0))
+    return flat
 
 
 def _cover(img, width=PLAY_W, mirror=False, darken=0):
@@ -182,7 +195,18 @@ class StageBackground:
 
     def __init__(self, stage_key):
         base, self._base_speed, fg, self._fg_speed, alpha = STAGE_ART.get(stage_key, STAGE_ART["stage1"])
-        self._base = _cover(assets.image(f"stagebg/{base}"), mirror=True, darken=110).convert()
+        self._static = self._base_speed == 0
+        if self._static:       # one picture, not a tile: fill the field and stay put
+            art = assets.image(f"stagebg/{base}")
+            scale = PLAY_H / art.get_height()
+            art = pygame.transform.smoothscale(
+                art, (round(art.get_width() * scale), PLAY_H))
+            self._base = art.subsurface(((art.get_width() - PLAY_W) // 2, 0,
+                                         PLAY_W, PLAY_H)).copy().convert()
+            self._base.fill((145, 145, 145), special_flags=pygame.BLEND_RGB_MULT)
+        else:
+            self._base = _cover(_flatten(assets.image(f"stagebg/{base}")), mirror=True,
+                                darken=110).convert()
         self._fg = _cover(assets.image(f"stagebg/{fg}"), mirror=True, darken=40)
         self._fg.set_alpha(alpha)
         self._base_y = 0.0
@@ -200,7 +224,10 @@ class StageBackground:
             y += image.get_height()
 
     def draw(self, surface):
-        self._tile(surface, self._base, self._base_y)
+        if self._static:
+            surface.blit(self._base, (0, 0))
+        else:
+            self._tile(surface, self._base, self._base_y)
         self._tile(surface, self._fg, self._fg_y)
 
 
