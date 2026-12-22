@@ -3,20 +3,13 @@
 ![Header Image](assets/images/title.png)
 
 ## Click [here](https://drive.google.com/file/d/1R480CEgUhq2UXVdb8umG6TU9YWjqFYaW/view?usp=sharing) (Gdrive) or [here](https://youtu.be/9jMt8xT-MtA) (Youtube) for Gameplay Demo
-A bullet-hell game developed in Python 3 and pygame, created for an Algorithm and Programming assignment in BINUS University International Class.
+A Touhou fan game (bullet hell) developed in Python 3 and pygame-ce by MichaelFirstAC, originally an Algorithm and Programming assignment at BINUS University International Class. It has since been rebuilt as a package and expanded: ten bosses across six stages and an Extra stage, two playable characters, power items, dialogue, and stage art, all from Touhou 10 ~ Mountain of Faith sprites. Attack patterns, spell card names and dialogue are original.
 
 # Screenshots
-## Home Screen
-![Image](assets/images/screenshot4.png)
-
-## Game Screen
-![Image](assets/images/screenshot3.png)
-
-## Pause Screen
-![Image](assets/images/screenshot2.png)
-
-## Game Over Screen
-![Image](assets/images/screenshot1.png)
+| | |
+|---|---|
+| ![Menu](docs/screenshots/menu.png) | ![Stage select](docs/screenshots/stage_select.png) |
+| ![Character select](docs/screenshots/character_select.png) | ![Gameplay](docs/screenshots/gameplay.png) |
 
 # Dependencies
 - Python 3.9+
@@ -79,20 +72,25 @@ main.py                 entry point (--debug for developer tools)
 witchhell/
   game.py               Game: window, main loop, scene stack
   settings.py           every constant / balance knob
-  bosses.py             the five boss fights, as data
+  bosses.py             the ten boss fights and the stages, as data
   patterns.py           reusable bullet patterns (Aimed, Ring, Flower, Rain, Burst)
   director.py           fairy waves -> boss -> breather -> repeat
   debug.py              developer tools
   highscore.py          per-level high scores (data/highscores.json)
   assets.py             cached image, font, sound loading
   characters.py         Reimu / Marisa: speed, shots per power level, bomb type
-  scenes/               Menu, LevelSelect, CharacterSelect, Dialogue, Play, Pause, GameOver
+  scenes/               Menu, Credits, LevelSelect, CharacterSelect, Dialogue, Play, Pause, GameOver
   sprites/              Player, Enemy (+5 subclasses), Boss, Bullet, Pickup, UI
-tools/                  slice the ripped sprite sheets into frames (build_*.py)
+tools/                  slice the ripped sprite sheets into frames and the bitmap font (build_*.py)
 tests/smoke_test.py     headless run through every scene, every boss and every stage
-tests/balance_check.py  a dodging bot fights every boss (python tests/balance_check.py 0.85 [names])
+tests/balance_check.py  a dodging bot fights every boss (CHAR=marisa POWER=30 python tests/balance_check.py 0.85 [names])
+tests/dps_check.py      perfect-aim damage check: how long each phase lasts per power level
+tests/wave_check.py     a bot plays the fairy waves and reports enemy / bullet counts
 ```
 Adding a boss = a `BossSpec` in `bosses.py`: pick patterns, set HP and time.
+
+# Credits
+The in-game **Credits** page (main menu) lists every source. In short: all characters, music themes and art belong to ZUN / Team Shanghai Alice; sprites are from The Spriters Resource (Touhou 10 ~ Mountain of Faith); the title artwork is fan art whose artist is not identified.
 
 # Controls
 - **F11**: Toggle fullscreen (the window is also resizable; it scales without distorting the pixel art).
