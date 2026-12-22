@@ -19,8 +19,9 @@ from .patterns import Aimed, Burst, Flower, Rain, Ring
 from .sprites.boss import BossSpec, Phase
 
 
-# Shots scale with power level; HP is sized so power 30 clears a phase in roughly 70% of its limit.
-POWER_HP_FACTOR = 2.6
+# HP is sized with tests/dps_check.py (perfect aim, immortal): full power should
+# need ~35-45% of a phase's time limit, power 10 should barely beat the timer.
+POWER_HP_FACTOR = 5.7
 
 
 def _hp(seconds, stage, phase_no):

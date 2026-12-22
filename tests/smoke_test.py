@@ -355,7 +355,7 @@ def test_characters():
         for _ in range(70):
             play.update()
             play.draw(game.screen)
-        assert 0 <= hp - boss.phase_hp <= 25, (boss.phase_hp, hp)   # a bomb only nudges the boss
+        assert 0 <= hp - boss.phase_hp <= 0.15 * hp, (boss.phase_hp, hp)   # a bomb only dents the boss
 
         # piercing / homing live bullets
         play.player.set_firing(True)
