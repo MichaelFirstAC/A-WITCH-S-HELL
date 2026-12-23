@@ -104,54 +104,51 @@ The in-game **Credits** page (main menu) lists every source. In short: all chara
 - **Embrace the Challenge**: Remember, this is a bullet hell game. Dodge, focus, and have fun!
 
 # Features
-- **Bullet Hell Mechanics**: Touhou-style gameplay, one-hit small hitbox, and heavy bullet patterns.
-- **Endless Survival Mode**: Difficulty increases over time.
-- **Frame-Based Mechanics**: Bullet patterns are calculated in degrees.
-- **Enhanced Features**: Accurate bomb hitboxes, bullet grazing, difficulty progression with new enemies, and highscore persistence with reset options.
-- **Multiple Fire Types**: Distinct player fire modes for different enemy scenarios.
-- **Full Animation and Sound Effects**.
+- **Real Touhou presentation**: sprites, portraits, stage art, spell card backdrops and the bitmap font all come from Touhou 10 ~ Mountain of Faith.
+- **Ten boss fights** across six stages and a locked Extra stage, with midbosses, timed spell cards, a boss health bar and pre-fight dialogue.
+- **Two characters** (Reimu, Marisa) with their own shots, speed, bombs and power levels.
+- **Per-stage high scores** that persist between runs (Erase Data on the main menu resets them).
+- **Bullet grazing**, spell card capture bonuses and a point value for every pickup.
+- **Debug mode** with god mode, hitbox view, boss skipping and game speed control.
+- **Full sound effects and music**, plus a Credits page.
 
 # Tutorial
 
-## Menu Options
-Navigate with arrow keys; press **Z** to select:
-- **Main Menu**: Start Game, Erase Data (reset highscore), Quit
-- **Pause Menu (ESC)**: Resume Game, Return to Main Menu
-- **Game Over Menu**: Restart Game, Return to Main Menu
+## Menus
+Navigate with the arrow keys; **Z** selects, **Esc** goes back.
+- **Main menu**: Start, Credits, Erase Data (reset high scores), Quit
+- **Start**: pick a stage (Extra unlocks after Stage 6), then a character
+- **Pause (Esc)**: Resume, Level Select, Main Menu
+- **Game over**: Restart, Level Select, Main Menu
 
-## Movement
-- **Arrow Keys**: Quick movements for dodging.
-- **Left Shift**: Enter Focused Mode for slower, precise movement.
+## Movement and shooting
+- **Arrow keys** move; hold **Left Shift** to slow down for precise dodging. Your hitbox is the small dot at the centre of the sprite, shown while you are focused.
+- **Z** fires. Each character shoots differently when focused and unfocused.
 
-## Game Mechanics
-- **Lives**: Two initial lives, with chances for more through pink star drops.
-- **Bombs**: One per life, replenished by gray star drops.
-- **Fire Modes**: Default mode for spread damage, Focus Mode for concentrated fire.
+## Lives, bombs and power
+- You start with **3 lives** and **2 bombs** (up to 5 lives and 3 bombs). Dying refills your bombs.
+- Extra-life and bomb items drop from enemies. At the cap they turn into bonus points.
+- **P** items raise your power from 0 to 40, which improves your shot every 10 points. Dying costs power only if you were at full power.
+- A bomb clears enemy bullets and gives you a short period of invincibility. Beating a spell card without dying or bombing earns a bonus.
+- You are invincible for 3 seconds when a boss dialogue starts, so the talk doesn't cost you a life.
 
-## Scoring System
-- **Enemy Kills**: Points vary by enemy type.
-- **Item Drops**: Points for collecting items, with life and bomb caps converting to points.
-- **Grazing Bullets**: Near-misses grant points for added risk.
+## Scoring
+- **Enemies and bosses**: points by enemy type, plus 500 per boss phase and 5000 for a boss.
+- **Pickups**: small and big point items, with extra points once lives or bombs are full.
+- **Grazing**: bullets that just miss your hitbox earn a point each.
+- **Spell cards**: a bonus for capturing one.
 
-## Increasing Difficulty
-- The game grows harder over time with faster spawn rates and more advanced enemies. Difficulty tiers escalate every 30 seconds to 5 minutes with new enemy types and patterns.
+## Difficulty
+Waves repeat in a loop: waves, boss, a short breather, then the stage again with more boss HP (up to double). The run ends when you run out of lives.
 
 # Important Notes
-All images and sounds are credited to their respective creators.
+All images and sounds belong to their respective creators and are credited below.
 
 # Files
-- Main-menu Music: Bad Apple (Project Touhou)
-- Background Music: It's going down now (Persona 3 Reload)
-- Background Music: Young Girl A (Siinamota)
-- Background Music: Kingslayer (Bring Me The Horizon Feat. BabyMetal)
-
-# DO NOTE, ONCE YOU HEAR KINGSLAYER, THE GAME GETS REALLY HARD.
-
-- Sound effects: Project Touhou
-- Bullets: Project Touhou
-- Player: Project Touhou / Marisa Kirisame
-- Background: Project Touhou 
-- Enemies: fairies and sunflower fairy from Touhou 10 ~ Mountain of Faith, sprites ripped by Saigyou R. ([The Spriters Resource](https://www.spriters-resource.com/pc_computer/touhoufuujinrokumountainoffaith/asset/51906/)). All rights belong to ZUN / Team Shanghai Alice. Unofficial fan work.
-- Boss sprites (coming): Shizuha Aki, Hina Kagiyama, Nitori Kawashiro, Aya Shameimaru, Kanako Yasaka (Mountain of Faith)
-- Title screen artwork: Touhou fan art via Zerochan (Touhou.full.2136719). Menu font: Touhou 10 Fonts sheet (ripped by Saigyou R.). The in-game Credits page lists everything.
-- Icons: Calamity Icon - Terraria / Calamity Mod / Project Touhou
+- Main-menu music: Bad Apple (Touhou Project arrangement)
+- In-game music: It's Going Down Now (Persona 3 Reload), Young Girl A (Siinamota), Kingslayer (Bring Me The Horizon feat. BABYMETAL)
+- Sound effects: Touhou Project
+- Sprites (enemies, bosses, characters, portraits, bullets, items, stage and spell card art): Touhou 10 ~ Mountain of Faith, ripped by Saigyou R. ([The Spriters Resource](https://www.spriters-resource.com/pc_computer/touhoufuujinrokumountainoffaith/asset/51906/)). All rights belong to ZUN / Team Shanghai Alice. Unofficial fan work.
+- Title screen artwork: Touhou fan art via Zerochan (Touhou.full.2136719).
+- Menu and in-game font: Touhou 10 Fonts sheet (ripped by Saigyou R.).
+- The in-game Credits page lists everything.
