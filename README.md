@@ -1,8 +1,5 @@
 # A Witch’s Hell
 
-![Header Image](assets/images/ui/title.png)
-
-## Click [here](https://drive.google.com/file/d/1R480CEgUhq2UXVdb8umG6TU9YWjqFYaW/view?usp=sharing) (Gdrive) or [here](https://youtu.be/9jMt8xT-MtA) (Youtube) for Gameplay Demo
 A Touhou fan game (bullet hell) developed in Python 3 and pygame-ce by MichaelFirstAC, originally an Algorithm and Programming assignment at BINUS University International Class. It has since been rebuilt as a package and expanded: ten bosses across six stages and an Extra stage, two playable characters, power items, dialogue, and stage art, all from Touhou 10 ~ Mountain of Faith sprites. Attack patterns, spell card names and dialogue are original.
 
 # Screenshots
